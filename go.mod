@@ -5,7 +5,7 @@ go 1.23
 require (
 	github.com/DATA-DOG/go-sqlmock v1.5.2
 	github.com/go-sql-driver/mysql v1.7.1
-	github.com/storage-lock/go-sql-based-storage v0.0.2
+	github.com/storage-lock/go-sql-based-storage v0.1.1
 	github.com/storage-lock/go-storage v0.1.1
 	github.com/storage-lock/go-storage-lock v0.3.2
 	github.com/storage-lock/go-storage-test-helper v0.0.5

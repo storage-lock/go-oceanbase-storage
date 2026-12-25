@@ -30,7 +30,8 @@ func NewOceanBaseStorage(ctx context.Context, options *OceanBaseStorageOptions) 
 	baseStorageOption := sql_based_storage.NewSqlBasedStorageOptions().
 		SetConnectionManager(options.ConnectionManager).
 		SetSqlProvider(sql_based_storage.NewSql92Provider()).
-		SetTableFullName(options.TableName)
+		SetTableFullName(options.TableName).
+		SetTimeProvider(options.TimeProvider)
 	baseStorage, _ := sql_based_storage.NewSqlBasedStorage(baseStorageOption)
 
 	s := &OceanBaseStorage{
@@ -83,6 +84,10 @@ func (x *OceanBaseStorage) Watch(ctx context.Context, lockId string) (<-chan *st
 type OceanBaseStorageOptions struct {
 	ConnectionManager storage.ConnectionManager[*sql.DB]
 	TableName         string
+
+	// TimeProvider 可选的外部时间源（NTP 等）。设置后 GetTime 不再查询数据库；
+	// 不设置则用数据库服务端时间。
+	TimeProvider storage.TimeProvider
 }
 
 func NewOceanBaseStorageOptions() *OceanBaseStorageOptions {
@@ -93,6 +98,12 @@ func NewOceanBaseStorageOptions() *OceanBaseStorageOptions {
 
 func (x *OceanBaseStorageOptions) SetConnectionManager(cm storage.ConnectionManager[*sql.DB]) *OceanBaseStorageOptions {
 	x.ConnectionManager = cm
+	return x
+}
+
+// SetTimeProvider 注入外部时间源，见字段 TimeProvider 的说明。传 nil 表示用服务端时间。
+func (x *OceanBaseStorageOptions) SetTimeProvider(timeProvider storage.TimeProvider) *OceanBaseStorageOptions {
+	x.TimeProvider = timeProvider
 	return x
 }
 
