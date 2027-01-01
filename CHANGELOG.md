@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- test: `health_test.go` 连真实 MariaDB（OceanBase 兼容 MySQL 协议，按矩阵约定复用实例）覆盖健康 / 连接管理器 Shutdown 后 / 零值三条路径。
 - ci: workflow 改用 `go-version-file` 读取 go.mod 的 Go 版本，不再写死 1.23/1.25
 
 ## v0.1.3
